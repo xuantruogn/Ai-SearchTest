@@ -1,0 +1,26 @@
+{% schema %}
+{
+  "name": "AI Search Bridge",
+  "target": "head",
+  "settings": [
+    {
+      "type": "select",
+      "id": "unscoped_search_mode",
+      "label": "Searches without an explicit resource type",
+      "default": "product_only",
+      "options": [
+        { "value": "product_only", "label": "Use AI as product-only search (recommended)" },
+        { "value": "respect_store", "label": "Respect store search types" }
+      ],
+      "info": "Explicit article/page/mixed searches always stay on Shopify Search. This only controls /search requests that don't specify type."
+    },
+    {
+      "type": "text",
+      "id": "proxy_path",
+      "label": "App proxy path",
+      "default": "/apps/ai-search",
+      "info": "Only change this if the store has customized the app proxy prefix/subpath in Shopify Admin."
+    }
+  ]
+}
+{% endschema %}
